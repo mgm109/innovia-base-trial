@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>情報Ⅰ アルゴリズム演習</title>
+  <link rel="stylesheet" href="exercises.css">
+  <script src="exercise-data.js" defer></script>
+  <script src="exercise-app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#question">問題文へ移動</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div><h1>情報Ⅰ アルゴリズム演習</h1><p>疑似言語とフローチャートのトレース</p></div>
+      <div class="topbar-actions"><a href="../">INNOVIA BASE 教材一覧</a><output id="score" aria-live="polite">正解 0 / 10</output></div>
+    </div>
+  </header>
+  <main class="workspace">
+    <aside>
+      <nav class="panel index" aria-label="問題一覧">
+        <h2>問題一覧</h2>
+        <ol id="question-list"></ol>
+      </nav>
+      <details class="panel tips">
+        <summary>トレースのコツ</summary>
+        <ul><li>配列の添字がいくつから始まるかを確認する。</li><li>条件式が真か偽かを考えてから次へ進む。</li><li>変数の値が変わった行と、その理由を確かめる。</li></ul>
+      </details>
+    </aside>
+    <div class="content">
+      <section class="panel question" id="question" aria-labelledby="question-title">
+        <div class="question-meta"><span id="format"></span><span id="level"></span></div>
+        <h2 id="question-title" tabindex="-1"></h2>
+        <p id="prompt"></p>
+        <div class="program">
+          <div class="program-heading"><strong id="program-label"></strong><span id="program-note"></span></div>
+          <div id="program-body"></div>
+        </div>
+      </section>
+      <section class="panel trace" aria-labelledby="trace-title">
+        <div class="trace-heading">
+          <div><h2 id="trace-title">ステップ実行</h2><p>1ステップずつ進めて、実行位置と値の変化を確かめます。</p></div>
+          <div class="actions"><button id="reset" type="button">リセット</button><button id="back" type="button">戻る</button><button id="forward" type="button" class="primary">次へ</button></div>
+        </div>
+        <div class="trace-body">
+          <div class="trace-meta"><strong id="step-count"></strong><span id="trace-state"></span></div>
+          <p id="trace-message" aria-live="polite"></p>
+          <table><thead><tr><th scope="col">変数・配列</th><th scope="col">現在の値</th></tr></thead><tbody id="variables"></tbody></table>
+        </div>
+      </section>
+      <section class="panel answer" aria-labelledby="answer-title">
+        <h2 id="answer-title">解答</h2>
+        <form id="answer-form">
+          <fieldset><legend>空欄［ア］に入るものを一つ選んでください。</legend><div class="choices" id="choices"></div></fieldset>
+          <div class="actions"><button type="submit" class="primary" id="grade">答えを確かめる</button><a class="button" id="next-question">次の問題</a></div>
+          <p id="feedback" aria-live="polite"></p>
+        </form>
+      </section>
+      <noscript>この教材を使うには、ブラウザーでJavaScriptを有効にしてください。</noscript>
+    </div>
+  </main>
+</body>
+</html>

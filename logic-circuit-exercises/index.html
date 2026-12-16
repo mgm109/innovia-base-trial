@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>情報Ⅰ 論理回路マスター</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Noto Sans JP -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans JP', sans-serif;
+            background-color: #f8fafc;
+        }
+        /* 数式・論理記号の上線（NOT）表現用 */
+        .overline {
+            text-decoration: overline;
+            display: inline-block;
+            padding-top: 1px;
+        }
+        /* SVG内のテキストスタイル */
+        .gate-label {
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            font-size: 13px;
+            fill: #334155;
+        }
+        .pin-label {
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            font-size: 15px;
+            fill: #0f172a;
+        }
+        /* 選択肢ボタンのホバー・選択アニメーション */
+        .choice-btn {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .choice-btn:not(:disabled):hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.12);
+        }
+    </style>
+<link rel="stylesheet" href="../assets/catalog-navigation.css">
+<link rel="stylesheet" href="../assets/ui-common.css?v=20261022">
+<script src="../assets/ui-common.js?v=20261022"></script>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col">
+<nav class="catalog-navigation innovia-header" aria-label="教材一覧"><a class="catalog-brand" target="_top" href="https://script.google.com/macros/s/AKfycbwVUIFEbfhPXOxzRA3UTZg8nkzOflQUhPFOrAqiy8wsqe4lyb8TEVw429HgGmJxQm0Oqw/exec?page=catalog">INNOVIA Base <span>✳</span></a><a class="catalog-return innovia-button innovia-return" target="_top" href="https://script.google.com/macros/s/AKfycbwVUIFEbfhPXOxzRA3UTZg8nkzOflQUhPFOrAqiy8wsqe4lyb8TEVw429HgGmJxQm0Oqw/exec?page=catalog">教材一覧へ戻る</a></nav>
+
+
+    <!-- ヘッダー -->
+    <header class="bg-slate-900 text-white shadow-md sticky top-0 z-10">
+        <div class="max-w-5xl mx-auto px-4 py-3.5 flex items-center justify-between">
+            <div class="flex items-center space-x-2.5">
+                <div class="bg-blue-600 p-2 rounded-lg">
+                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-bold tracking-tight">情報Ⅰ 論理回路マスター</h1>
+                    <p class="text-xs text-slate-400 hidden sm:block">回路図と真理値表の読み取り演習（全10問）</p>
+                </div>
+            </div>
+            <div id="header-stats" class="hidden flex items-center space-x-4 text-sm font-semibold">
+                <span class="bg-slate-800 px-3 py-1 rounded-full border border-slate-700">
+                    問題: <span id="current-q-num" class="text-blue-400">1</span> / 10
+                </span>
+                <span class="bg-slate-800 px-3 py-1 rounded-full border border-slate-700">
+                    正解数: <span id="current-score" class="text-emerald-400">0</span>
+                </span>
+            </div>
+        </div>
+    </header>
+
+
+    <!-- メインコンテンツ -->
+    <main class="flex-grow max-w-5xl w-full mx-auto px-4 py-6 sm:py-8">
+
+
+        <!-- 1. スタート画面 -->
+        <section id="start-screen" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-10 text-center max-w-2xl mx-auto mt-4">
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-blue-50 text-blue-600 mb-6">
+                <svg class="w-9 h-9" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                </svg>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-3">論理回路・真理値表 4択演習</h2>
+            <p class="text-slate-600 mb-6 leading-relaxed text-sm sm:text-base">
+                高校「情報Ⅰ」の重要単元である論理回路の演習アプリです。<br>
+                <strong>MIL記号を用いた回路図</strong>と<strong>真理値表</strong>をセットで見比べながら、全10問の4択クイズに挑戦しましょう！
+            </p>
+
+
+            <!-- 記号凡例ボックス -->
+            <div class="bg-slate-50 rounded-xl p-4 mb-8 border border-slate-200 text-left">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3 text-center">基本論理ゲート（MIL記号）ガイド</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center text-xs">
+                    <div class="bg-white p-2.5 rounded-lg border border-slate-200">
+                        <svg viewBox="0 0 100 50" class="w-20 h-10 mx-auto mb-1">
+                            <line x1="5" y1="15" x2="30" y2="15" stroke="#334155" stroke-width="2"/>
+                            <line x1="5" y1="35" x2="30" y2="35" stroke="#334155" stroke-width="2"/>
+                            <path d="M 30 8 L 50 8 A 17 17 0 0 1 50 42 L 30 42 Z" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+                            <line x1="67" y1="25" x2="95" y2="25" stroke="#334155" stroke-width="2"/>
+                        </svg>
+                        <span class="font-bold text-slate-700">AND（論理積）</span>
+                    </div>
+                    <div class="bg-white p-2.5 rounded-lg border border-slate-200">
+                        <svg viewBox="0 0 100 50" class="w-20 h-10 mx-auto mb-1">
+                            <line x1="5" y1="15" x2="33" y2="15" stroke="#334155" stroke-width="2"/>
+                            <line x1="5" y1="35" x2="33" y2="35" stroke="#334155" stroke-width="2"/>
+                            <path d="M 28 8 Q 38 25 28 42 Q 55 42 70 25 Q 55 8 28 8 Z" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+                            <line x1="70" y1="25" x2="95" y2="25" stroke="#334155" stroke-width="2"/>
+                        </svg>
+                        <span class="font-bold text-slate-700">OR（論理和）</span>
+                    </div>
+                    <div class="bg-white p-2.5 rounded-lg border border-slate-200">
+                        <svg viewBox="0 0 100 50" class="w-20 h-10 mx-auto mb-1">
+                            <line x1="5" y1="25" x2="30" y2="25" stroke="#334155" stroke-width="2"/>
+                            <polygon points="30,10 60,25 30,40" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+                            <circle cx="64" cy="25" r="4" fill="#fff" stroke="#d97706" stroke-width="2"/>
+                            <line x1="68" y1="25" x2="95" y2="25" stroke="#334155" stroke-width="2"/>
+                        </svg>
+                        <span class="font-bold text-slate-700">NOT（否定）</span>
+                    </div>
+                </div>
+            </div>
+
+
+            <button onclick="startQuiz()" class="w-full sm:w-auto px-8 py-4 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-lg shadow-blue-600/20 transition transform hover:-translate-y-0.5 text-base">
+                演習をスタートする（全10問）
+            </button>
+        </section>
+
+
+        <!-- 2. クイズ画面 -->
+        <section id="quiz-screen" class="hidden space-y-6">
+            <!-- プログレスバー -->
+            <div class="w-full bg-slate-200 rounded-full h-2 overflow-hidden">
+                <div id="progress-bar" class="bg-blue-600 h-2 rounded-full transition-all duration-300" style="width: 10%;"></div>
+            </div>
+
+
+            <!-- 問題文カード -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+                <div class="flex items-center space-x-2 mb-2">
+                    <span id="question-badge" class="bg-blue-100 text-blue-800 text-xs font-bold px-2.5 py-1 rounded-md">第1問</span>
+                    <span id="question-category" class="text-xs font-medium text-slate-500">基本論理回路</span>
+                </div>
+                <h2 id="question-text" class="text-lg sm:text-xl font-bold text-slate-900 leading-snug">
+                    問題文がここに表示されます
+                </h2>
+            </div>
+
+
+            <!-- 回路図 ＋ 真理値表 セット表示エリア -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+                <!-- 左側：回路図パネル (7カラム) -->
+                <div class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 flex flex-col">
+                    <div class="flex items-center justify-between mb-3 pb-2 border-b border-slate-100">
+                        <span class="text-xs font-bold text-slate-500 uppercase tracking-wider flex items-center">
+                            <svg class="w-4 h-4 mr-1.5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2"></path>
+                            </svg>
+                            論理回路図（MIL記号）
+                        </span>
+                        <span id="circuit-note" class="text-xs text-slate-400">入力 → 出力</span>
+                    </div>
+                    <div id="circuit-container" class="flex-grow flex items-center justify-center bg-slate-50/70 rounded-xl border border-slate-100 p-2 min-h-[210px]">
+                        <!-- SVG回路図が動的に挿入されます -->
+                    </div>
+                </div>
+
+
+                <!-- 右側：真理値表パネル (5カラム) -->
+                <div class="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 flex flex-col">
+                    <div class="flex items-center justify-between mb-3 pb-2 border-b border-slate-100">
+                        <span class="text-xs font-bold text-slate-500 uppercase tracking-wider flex items-center">
+                            <svg class="w-4 h-4 mr-1.5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                            </svg>
+                            真理値表
+                        </span>
+                        <span class="text-xs text-slate-400">0:偽(OFF) / 1:真(ON)</span>
+                    </div>
+                    <div id="truth-table-container" class="flex-grow flex items-center justify-center overflow-x-auto">
+                        <!-- 真理値表テーブルが動的に挿入されます -->
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- 4択回答エリア -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+                <p class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-3">最も適切なものを1つ選択してください</p>
+                <div id="choices-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <!-- 選択肢ボタンが4つ生成されます -->
+                </div>
+            </div>
+
+
+            <!-- 解説＆次へボタンエリア（回答後に表示） -->
+            <div id="explanation-box" class="hidden rounded-2xl p-5 sm:p-6 border transition-all">
+                <div class="flex items-start space-x-3">
+                    <div id="result-icon" class="flex-shrink-0 mt-0.5"></div>
+                    <div class="flex-grow">
+                        <h3 id="result-title" class="text-lg font-bold mb-1">正解！</h3>
+                        <p id="explanation-text" class="text-sm sm:text-base leading-relaxed text-slate-700"></p>
+                    </div>
+                </div>
+                <div class="mt-5 flex justify-end">
+                    <button id="next-btn" onclick="nextQuestion()" class="px-6 py-3 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl shadow transition flex items-center space-x-2">
+                        <span id="next-btn-text">次の問題へ</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- 3. 結果画面 -->
+        <section id="result-screen" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-10 max-w-3xl mx-auto">
+            <div class="text-center mb-8">
+                <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-blue-50 text-blue-600 mb-4">
+                    <span id="final-score-big" class="text-3xl font-extrabold">10</span>
+                    <span class="text-sm font-bold ml-0.5">/10</span>
+                </div>
+                <h2 id="final-rank-title" class="text-2xl sm:text-3xl font-bold text-slate-900 mb-2">演習完了！</h2>
+                <p id="final-message" class="text-slate-600 text-sm sm:text-base">お疲れさまでした。解答の振り返りを確認しましょう。</p>
+            </div>
+
+
+            <!-- 振り返りリスト -->
+            <div class="mb-8">
+                <h3 class="text-sm font-bold text-slate-500 uppercase tracking-wider mb-3">解答結果一覧</h3>
+                <div id="review-list" class="space-y-2.5">
+                    <!-- 各問の正誤履歴が挿入されます -->
+                </div>
+            </div>
+
+
+            <div class="text-center">
+                <button onclick="startQuiz()" class="px-8 py-3.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-lg shadow-blue-600/20 transition">
+                    もう一度最初から挑戦する
+                </button>
+            </div>
+        </section>
+
+
+    </main>
+
+
+    <footer class="text-center py-6 text-xs text-slate-400">
+        高校「情報Ⅰ」論理回路・真理値表 学習シミュレーター
+    </footer>
+
+
+    <script>
+        // ==========================================
+        // 問題データ定義（全10問・AND / OR / NOT のみ）
+        // ==========================================
+        const quizData = [
+            {
+                id: 1,
+                category: "基本回路①：AND（論理積）",
+                question: "次の回路図と真理値表が表す「すべての入力が1のときだけ1を出力する」基本論理回路の名称はどれか。",
+                circuitNote: "基本ゲート（論理積）",
+                svg: `
+                    <svg viewBox="0 0 320 150" class="w-full max-w-[320px] h-auto">
+                        <text x="22" y="50" class="pin-label">A</text>
+                        <line x1="40" y1="45" x2="115" y2="45" stroke="#334155" stroke-width="2.5"/>
+                        <text x="22" y="110" class="pin-label">B</text>
+                        <line x1="40" y1="105" x2="115" y2="105" stroke="#334155" stroke-width="2.5"/>
+                        <path d="M 115 30 L 160 30 A 45 45 0 0 1 160 120 L 115 120 Z" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+                        <line x1="205" y1="75" x2="275" y2="75" stroke="#334155" stroke-width="2.5"/>
+                        <text x="285" y="80" class="pin-label">Y</text>
+                    </svg>
+                `,
+                truthTable: {
+                    headers: ["A", "B", "Y"],
+                    rows: [
+                        ["0", "0", "0"],
+                        ["0", "1", "0"],
+                        ["1", "0", "0"],
+                        ["1", "1", "1"]
+                    ]
+                },
+                choices: [
+                    "AND回路（論理積回路）",
+                    "OR回路（論理和回路）",
+                    "NOT回路（否定回路）",
+                    "二重否定回路"
+                ],
+                correctIndex: 0,
+                explanation: "D字型のMIL記号は「AND回路（論理積回路）」を表します。直列につないだ2つのスイッチのように、AとBがともに1（ON）のときだけ出力Yが1になります。"
+            },
+            {
+                id: 2,
+                category: "基本回路②：OR（論理和）",
+                question: "次の回路図（OR回路）において、真理値表の空欄（ ア ）に入る出力値として正しいものはどれか。",
+                circuitNote: "基本ゲート（論理和）",
+                svg: `
+                    <svg viewBox="0 0 320 150" class="w-full max-w-[320px] h-auto">
+                        <text x="22" y="50" class="pin-label">A</text>
+                        <line x1="40" y1="45" x2="115" y2="45" stroke="#334155" stroke-width="2.5"/>
+                        <text x="22" y="110" class="pin-label">B</text>
+                        <line x1="40" y1="105" x2="115" y2="105" stroke="#334155" stroke-width="2.5"/>
+                        <path d="M 105 30 Q 125 75 105 120 Q 165 120 195 75 Q 165 30 105 30 Z" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+                        <line x1="195" y1="75" x2="275" y2="75" stroke="#334155" stroke-width="2.5"/>
+                        <text x="285" y="80" class="pin-label">Y</text>
+                    </svg>
+                `,
+                truthTable: {
+                    headers: ["A", "B", "Y"],
+                    rows: [
+                        ["0", "0", "0"],
+                        ["0", "1", "1"],
+                        ["1", "0", "1"],
+                        ["1", "1", "（ ア ）"]
+                    ]
+                },
+                choices: [
+                    "1",
+                    "0",
+                    "2",
+                    "10"
+                ],
+                correctIndex: 0,
+                explanation: "OR回路（論理和回路）は「入力の少なくとも一方が1であれば出力が1になる」回路です。A=1, B=1 のときも条件を満たすため、出力Yは「1」になります（2進数の足し算と混同しないよう注意しましょう）。"
+            },
+            {
+                id: 3,
+                category: "基本回路③：NOT（否定）",
+                question: "次の回路図と真理値表が表す「入力された値を反転して出力する」回路の名称はどれか。",
+                circuitNote: "1入力・1出力",
+                svg: `
+                    <svg viewBox="0 0 320 140" class="w-full max-w-[320px] h-auto">
+                        <text x="35" y="75" class="pin-label">A</text>
+                        <line x1="55" y1="70" x2="120" y2="70" stroke="#334155" stroke-width="2.5"/>
+                        <polygon points="120,42 175,70 120,98" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+                        <circle cx="183" cy="70" r="7" fill="#ffffff" stroke="#d97706" stroke-width="2.5"/>
+                        <line x1="190" y1="70" x2="265" y2="70" stroke="#334155" stroke-width="2.5"/>
+                        <text x="275" y="75" class="pin-label">Y</text>
+                    </svg>
+                `,
+                truthTable: {
+                    headers: ["A", "Y"],
+                    rows: [
+                        ["0", "1"],
+                        ["1", "0"]
+                    ]
+                },
+                choices: [
+                    "NOT回路（否定回路）",
+                    "AND回路（論理積回路）",
+                    "OR回路（論理和回路）",
+                    "加算回路"
+                ],
+                correctIndex: 0,
+                explanation: "三角形の先端に小さな丸（○）が付いた記号は「NOT回路（否定回路）」です。入力が0なら1、入力が1なら0というように信号を反転させます。"
+            },
+            {
+                id: 4,
+                category: "真理値表から回路を当てる①",
+                question: "次の真理値表と同じ出力結果になる回路として、図の「？」に入れるべき基本回路はどれか。",
+                circuitNote: "真理値表の読み取り",
+                svg: `
+                    <svg viewBox="0 0 320 150" class="w-full max-w-[320px] h-auto">
+                        <text x="22" y="50" class="pin-label">A</text>
+                        <line x1="40" y1="45" x2="120" y2="45" stroke="#334155" stroke-width="2.5"/>
+                        <text x="22" y="110" class="pin-label">B</text>
+                        <line x1="40" y1="105" x2="120" y2="105" stroke="#334155" stroke-width="2.5"/>
+                        <rect x="120" y="30" width="80" height="90" rx="12" fill="#f1f5f9" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="5,3"/>
+                        <text x="150" y="83" fill="#2563eb" font-weight="bold" font-size="26">?</text>
+                        <line x1="200" y1="75" x2="275" y2="75" stroke="#334155" stroke-width="2.5"/>
+                        <text x="285" y="80" class="pin-label">Y</text>
+                    </svg>
+                `,
+                truthTable: {
+                    headers: ["A", "B", "Y"],
+                    rows: [
+                        ["0", "0", "0"],
+                        ["0", "1", "0"],
+                        ["1", "0", "0"],
+                        ["1", "1", "1"]
+                    ]
+                },
+                choices: [
+                    "AND回路",
+                    "OR回路",
+                    "NOT回路",
+                    "AND回路とOR回路の直列"
+                ],
+                correctIndex: 0,
+                explanation: "A=1 かつ B=1 のときだけ出力Yが1になり、それ以外は0になっているため、これはAND回路（論理積）の真理値表です。"
+            },
+            {
+                id: 5,
+                category: "真理値表の穴埋め（AND回路）",
+                question: "次のAND回路において、真理値表の空欄（ ア ）・（ イ ）に入る値の正しい組み合わせはどれか。",
+                circuitNote: "AND回路の出力確認",
+                svg: `
+                    <svg viewBox="0 0 320 150" class="w-full max-w-[320px] h-auto">
+                        <text x="22" y="50" class="pin-label">A</text>
+                        <line x1="40" y1="45" x2="115" y2="45" stroke="#334155" stroke-width="2.5"/>
+                        <text x="22" y="110" class="pin-label">B</text>
+                        <line x1="40" y1="105" x2="115" y2="105" stroke="#334155" stroke-width="2.5"/>
+                        <path d="M 115 30 L 160 30 A 45 45 0 0 1 160 120 L 115 120 Z" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+                        <text x="130" y="80" class="gate-label">AND</text>
+                        <line x1="205" y1="75" x2="275" y2="75" stroke="#334155" stroke-width="2.5"/>
+                        <text x="285" y="80" class="pin-label">Y</text>
+                    </svg>
+                `,
+                truthTable: {
+                    headers: ["A", "B", "Y"],
+                    rows: [
+                        ["0", "0", "0"],
+                        ["0", "1", "（ ア ）"],
+                        ["1", "0", "（ イ ）"],
+                        ["1", "1", "1"]
+                    ]
+                },
+                choices: [
+                    "ア：0、イ：0",
+                    "ア：1、イ：1",
+                    "ア：0、イ：1",
+                    "ア：1、イ：0"
+                ],
+                correctIndex: 0,
+                explanation: "AND回路は「両方とも1」のときだけ1を出力します。片方が0である「A=0, B=1」および「A=1, B=0」のときは、どちらも0が出力されます。"
+            },
+            {
+                id: 6,
+                category: "二重否定（NOTの2回連続接続）",
+                question: "次の回路図のように、入力 A に対してNOT回路を2回連続で通したとき、真理値表の空欄（ ア ）・（ イ ）に入る値の組み合わせはどれか。",
+                circuitNote: "NOTの2回連続接続",
+                svg: `
+                    <svg viewBox="0 0 340 140" class="w-full max-w-[340px] h-auto">
+                        <text x="20" y="75" class="pin-label">A</text>
+                        <line x1="38" y1="70" x2="85" y2="70" stroke="#334155" stroke-width="2.5"/>
+                        <polygon points="85,48 130,70 85,92" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+                        <circle cx="136" cy="70" r="6" fill="#ffffff" stroke="#d97706" stroke-width="2.5"/>
+                        <line x1="142" y1="70" x2="185" y2="70" stroke="#334155" stroke-width="2.5"/>
+                        <polygon points="185,48 230,70 185,92" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+                        <circle cx="236" cy="70" r="6" fill="#ffffff" stroke="#d97706" stroke-width="2.5"/>
+                        <line x1="242" y1="70" x2="290" y2="70" stroke="#334155" stroke-width="2.5"/>
+                        <text x="300" y="75" class="pin-label">Y</text>
+                    </svg>
+                `,
+                truthTable: {
+                    headers: ["A", "1回目NOT", "Y"],
+                    rows: [
+                        ["0", "1", "（ ア ）"],
+                        ["1", "0", "（ イ ）"]
+                    ]
+                },
+                choices: [
+                    "ア：0、イ：1（元の入力Aと同じ値になる）",
+                    "ア：1、イ：0（入力Aを反転した値になる）",
+                    "ア：1、イ：1（常に1になる）",
+                    "ア：0、イ：0（常に0になる）"
+                ],
+                correctIndex: 0,
+                explanation: "0を反転すると1になり、それをもう一度反転すると元の0に戻ります（二重否定）。したがってアは0、イは1となり、入力Aと同じ値が出力されます。"
+            },
+            {
+                id: 7,
+                category: "組み合わせ回路①：AND ＋ NOT",
+                question: "次の回路図のように、AND回路の出力をNOT回路につないだとき、真理値表の空欄（ ア ）に入る値はどれか。",
+                circuitNote: "ANDとNOTの組み合わせ",
+                svg: `
+                    <svg viewBox="0 0 340 150" class="w-full max-w-[340px] h-auto">
+                        <text x="20" y="50" class="pin-label">A</text>
+                        <line x1="38" y1="45" x2="105" y2="45" stroke="#334155" stroke-width="2.5"/>
+                        <text x="20" y="110" class="pin-label">B</text>
+                        <line x1="38" y1="105" x2="105" y2="105" stroke="#334155" stroke-width="2.5"/>
+                        <path d="M 105 30 L 145 30 A 45 45 0 0 1 145 120 L 105 120 Z" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+                        <text x="118" y="80" class="gate-label">AND</text>
+                        <line x1="190" y1="75" x2="220" y2="75" stroke="#334155" stroke-width="2.5"/>
+                        <polygon points="220,52 260,75 220,98" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+                        <circle cx="266" cy="75" r="6" fill="#ffffff" stroke="#d97706" stroke-width="2.5"/>
+                        <line x1="272" y1="75" x2="305" y2="75" stroke="#334155" stroke-width="2.5"/>
+                        <text x="313" y="80" class="pin-label">Y</text>
+                    </svg>
+                `,
+                truthTable: {
+                    headers: ["A", "B", "AND出力", "Y"],
+                    rows: [
+                        ["0", "0", "0", "1"],
+                        ["0", "1", "0", "1"],
+                        ["1", "0", "0", "1"],
+                        ["1", "1", "1", "（ ア ）"]
+                    ]
+                },
+                choices: [
+                    "0",
+                    "1",
+                    "2",
+                    "不定"
+                ],
+                correctIndex: 0,
+                explanation: "A=1, B=1 のとき、前半のAND回路の出力は「1」になります。その後ろにあるNOT回路で信号を反転するため、最終的な出力Yは「0」になります。"
+            },
+            {
+                id: 8,
+                category: "組み合わせ回路②：OR ＋ NOT",
+                question: "次の回路図のように、OR回路の出力をNOT回路につないだとき、真理値表の空欄（ ア ）に入る値はどれか。",
+                circuitNote: "ORとNOTの組み合わせ",
+                svg: `
+                    <svg viewBox="0 0 340 150" class="w-full max-w-[340px] h-auto">
+                        <text x="20" y="50" class="pin-label">A</text>
+                        <line x1="38" y1="45" x2="105" y2="45" stroke="#334155" stroke-width="2.5"/>
+                        <text x="20" y="110" class="pin-label">B</text>
+                        <line x1="38" y1="105" x2="105" y2="105" stroke="#334155" stroke-width="2.5"/>
+                        <path d="M 95 30 Q 115 75 95 120 Q 155 120 185 75 Q 155 30 95 30 Z" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+                        <text x="120" y="80" class="gate-label">OR</text>
+                        <line x1="185" y1="75" x2="220" y2="75" stroke="#334155" stroke-width="2.5"/>
+                        <polygon points="220,52 260,75 220,98" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+                        <circle cx="266" cy="75" r="6" fill="#ffffff" stroke="#d97706" stroke-width="2.5"/>
+                        <line x1="272" y1="75" x2="305" y2="75" stroke="#334155" stroke-width="2.5"/>
+                        <text x="313" y="80" class="pin-label">Y</text>
+                    </svg>
+                `,
+                truthTable: {
+                    headers: ["A", "B", "OR出力", "Y"],
+                    rows: [
+                        ["0", "0", "0", "（ ア ）"],
+                        ["0", "1", "1", "0"],
+                        ["1", "0", "1", "0"],
+                        ["1", "1", "1", "0"]
+                    ]
+                },
+                choices: [
+                    "1",
+                    "0",
+                    "0または1",
+                    "出力なし"
+                ],
+                correctIndex: 0,
+                explanation: "A=0, B=0 のとき、前半のOR回路の出力は「0」になります。その後ろのNOT回路で信号を反転するため、最終的な出力Yは「1」になります。"
+            },
+            {
+                id: 9,
+                category: "組み合わせ回路③：NOT ＋ AND",
+                question: "次の回路図（入力 A だけをNOT回路に通してから、B とAND回路に入力する回路）において、出力 Y が「1」になるのはどの行か。",
+                circuitNote: "片方の入力を反転してからAND",
+                svg: `
+                    <svg viewBox="0 0 340 150" class="w-full max-w-[340px] h-auto">
+                        <text x="20" y="50" class="pin-label">A</text>
+                        <line x1="38" y1="45" x2="75" y2="45" stroke="#334155" stroke-width="2.5"/>
+                        <polygon points="75,27 110,45 75,63" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+                        <circle cx="116" cy="45" r="5" fill="#ffffff" stroke="#d97706" stroke-width="2.5"/>
+                        <line x1="121" y1="45" x2="165" y2="45" stroke="#334155" stroke-width="2.5"/>
+
+
+                        <text x="20" y="110" class="pin-label">B</text>
+                        <line x1="38" y1="105" x2="165" y2="105" stroke="#334155" stroke-width="2.5"/>
+
+
+                        <path d="M 165 30 L 205 30 A 45 45 0 0 1 205 120 L 165 120 Z" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+                        <text x="178" y="80" class="gate-label">AND</text>
+                        <line x1="250" y1="75" x2="300" y2="75" stroke="#334155" stroke-width="2.5"/>
+                        <text x="308" y="80" class="pin-label">Y</text>
+                    </svg>
+                `,
+                truthTable: {
+                    headers: ["A", "B", "NOT A", "Y"],
+                    rows: [
+                        ["0", "0", "1", "0"],
+                        ["0", "1", "1", "（ ア ）"],
+                        ["1", "0", "0", "0"],
+                        ["1", "1", "0", "0"]
+                    ]
+                },
+                choices: [
+                    "A=0, B=1 のとき（アは 1）",
+                    "A=1, B=1 のとき（アは 0）",
+                    "A=0, B=0 のとき（アは 0）",
+                    "A=1, B=0 のとき（アは 0）"
+                ],
+                correctIndex: 0,
+                explanation: "AND回路の出力が1になるには、2つの入力（NOT A と B）が両方とも1である必要があります。A=0 のとき NOT A が1になるため、A=0, B=1 のときだけ出力Yが「1」になります。"
+            },
+            {
+                id: 10,
+                category: "身近な生活と論理回路",
+                question: "「玄関スイッチ A」と「廊下スイッチ B」のどちらか一方でも押す（1にする）と電灯 Y が点灯する（1になる）回路を作りたい。図の「？」に入れるべき最も適切な回路はどれか。",
+                circuitNote: "身近なスイッチの仕組み",
+                svg: `
+                    <svg viewBox="0 0 320 150" class="w-full max-w-[320px] h-auto">
+                        <text x="12" y="50" class="pin-label">A</text>
+                        <line x1="30" y1="45" x2="120" y2="45" stroke="#334155" stroke-width="2.5"/>
+                        <text x="12" y="110" class="pin-label">B</text>
+                        <line x1="30" y1="105" x2="120" y2="105" stroke="#334155" stroke-width="2.5"/>
+                        <rect x="120" y="30" width="80" height="90" rx="12" fill="#f1f5f9" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="5,3"/>
+                        <text x="150" y="83" fill="#2563eb" font-weight="bold" font-size="26">?</text>
+                        <line x1="200" y1="75" x2="275" y2="75" stroke="#334155" stroke-width="2.5"/>
+                        <text x="285" y="80" class="pin-label">Y</text>
+                    </svg>
+                `,
+                truthTable: {
+                    headers: ["スイッチA", "スイッチB", "電灯Y"],
+                    rows: [
+                        ["0 (OFF)", "0 (OFF)", "0 (消灯)"],
+                        ["0 (OFF)", "1 (ON)", "1 (点灯)"],
+                        ["1 (ON)", "0 (OFF)", "1 (点灯)"],
+                        ["1 (ON)", "1 (ON)", "1 (点灯)"]
+                    ]
+                },
+                choices: [
+                    "OR回路",
+                    "AND回路",
+                    "NOT回路",
+                    "AND回路とNOT回路の直列"
+                ],
+                correctIndex: 0,
+                explanation: "真理値表を見ると、スイッチAとBのどちらか一方（または両方）が1のときに電灯Yが1になっています。このような「少なくとも一方が1なら1」となる仕組みはOR回路で表せます。"
+            }
+        ];
+
+
+        // ==========================================
+        // アプリケーション状態管理
+        // ==========================================
+        let currentIndex = 0;
+        let score = 0;
+        let userHistory = [];
+        let isAnswered = false;
+
+
+        // DOM要素の参照
+        const startScreen = document.getElementById('start-screen');
+        const quizScreen = document.getElementById('quiz-screen');
+        const resultScreen = document.getElementById('result-screen');
+        const headerStats = document.getElementById('header-stats');
+
+
+        // ==========================================
+        // クイズ開始処理
+        // ==========================================
+        function startQuiz() {
+            currentIndex = 0;
+            score = 0;
+            userHistory = [];
+            isAnswered = false;
+
+
+            startScreen.classList.add('hidden');
+            resultScreen.classList.add('hidden');
+            quizScreen.classList.remove('hidden');
+            headerStats.classList.remove('hidden');
+
+
+            renderQuestion();
+        }
+
+
+        // ==========================================
+        // 問題の描画処理（回路図SVG・真理値表・4択）
+        // ==========================================
+        function renderQuestion() {
+            isAnswered = false;
+            const q = quizData[currentIndex];
+
+
+            // ヘッダー・プログレス更新
+            document.getElementById('current-q-num').textContent = currentIndex + 1;
+            document.getElementById('current-score').textContent = score;
+            document.getElementById('progress-bar').style.width = `${((currentIndex + 1) / quizData.length) * 100}%`;
+
+
+            // 問題テキスト設定
+            document.getElementById('question-badge').textContent = `第${q.id}問`;
+            document.getElementById('question-category').textContent = q.category;
+            document.getElementById('question-text').innerHTML = q.question;
+            document.getElementById('circuit-note').innerHTML = q.circuitNote;
+
+
+            // 1. 回路図SVGを描画
+            document.getElementById('circuit-container').innerHTML = q.svg;
+
+
+            // 2. 真理値表を描画
+            const tableContainer = document.getElementById('truth-table-container');
+            let tableHTML = `
+                <table class="w-full max-w-[300px] border-collapse text-center text-sm rounded-lg overflow-hidden border border-slate-300">
+                    <thead>
+                        <tr class="bg-slate-800 text-white">
+            `;
+            q.truthTable.headers.forEach((h, idx) => {
+                const isLast = idx === q.truthTable.headers.length - 1;
+                tableHTML += `<th class="py-2 px-3 font-bold border-r border-slate-600 last:border-r-0 ${isLast ? 'bg-blue-900' : ''}">${h}</th>`;
+            });
+            tableHTML += `</tr></thead><tbody>`;
+
+
+            q.truthTable.rows.forEach((row, rIdx) => {
+                const bgClass = rIdx % 2 === 0 ? 'bg-white' : 'bg-slate-50';
+                tableHTML += `<tr class="${bgClass} border-t border-slate-200">`;
+                row.forEach((cell, cIdx) => {
+                    const isOutput = cIdx >= q.truthTable.headers.length - 1 || (q.id === 6 && cIdx >= 2);
+                    const isBlank = cell.includes('？') || cell.includes('（');
+                    let cellStyle = 'py-2 px-3 border-r border-slate-200 last:border-r-0 font-mono font-semibold ';
+                    if (isBlank) {
+                        cellStyle += 'text-rose-600 bg-rose-50 font-bold';
+                    } else if (isOutput) {
+                        cellStyle += cell === '1' ? 'text-blue-600 bg-blue-50/40 font-bold' : 'text-slate-700';
+                    } else {
+                        cellStyle += 'text-slate-600';
+                    }
+                    tableHTML += `<td class="${cellStyle}">${cell}</td>`;
+                });
+                tableHTML += `</tr>`;
+            });
+            tableHTML += `</tbody></table>`;
+            tableContainer.innerHTML = tableHTML;
+
+
+            // 3. 4択ボタンを描画
+            const choicesGrid = document.getElementById('choices-grid');
+            choicesGrid.innerHTML = '';
+            const labels = ['ア', 'イ', 'ウ', 'エ'];
+
+
+            q.choices.forEach((choiceText, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'choice-btn w-full text-left p-4 rounded-xl border-2 border-slate-200 bg-white hover:border-blue-500 hover:bg-blue-50/30 flex items-center space-x-3.5 focus:outline-none';
+                btn.onclick = () => selectAnswer(idx);
+                btn.innerHTML = `
+                    <span class="flex-shrink-0 w-8 h-8 rounded-lg bg-slate-100 text-slate-700 font-bold flex items-center justify-center text-sm border border-slate-200 choice-label">
+                        ${labels[idx]}
+                    </span>
+                    <span class="font-bold text-slate-800 text-sm sm:text-base">${choiceText}</span>
+                `;
+                choicesGrid.appendChild(btn);
+            });
+
+
+            // 解説ボックスを隠す
+            document.getElementById('explanation-box').classList.add('hidden');
+        }
+
+
+        // ==========================================
+        // 回答選択・正誤判定処理
+        // ==========================================
+        function selectAnswer(selectedIndex) {
+            if (isAnswered) return;
+            isAnswered = true;
+
+
+            const q = quizData[currentIndex];
+            const isCorrect = selectedIndex === q.correctIndex;
+            if (isCorrect) {
+                score++;
+                document.getElementById('current-score').textContent = score;
+            }
+
+
+            // 履歴保存
+            userHistory.push({
+                questionNum: q.id,
+                category: q.category,
+                isCorrect: isCorrect,
+                selectedChoice: q.choices[selectedIndex],
+                correctChoice: q.choices[q.correctIndex]
+            });
+
+
+            // ボタンのスタイル更新
+            const buttons = document.getElementById('choices-grid').querySelectorAll('button');
+            buttons.forEach((btn, idx) => {
+                btn.disabled = true;
+                const badge = btn.querySelector('.choice-label');
+
+
+                if (idx === q.correctIndex) {
+                    // 正解の選択肢を緑色に強調
+                    btn.classList.remove('border-slate-200', 'bg-white');
+                    btn.classList.add('border-emerald-500', 'bg-emerald-50');
+                    badge.classList.remove('bg-slate-100', 'text-slate-700');
+                    badge.classList.add('bg-emerald-600', 'text-white', 'border-emerald-600');
+                } else if (idx === selectedIndex && !isCorrect) {
+                    // 不正解の選択肢を赤色に強調
+                    btn.classList.remove('border-slate-200', 'bg-white');
+                    btn.classList.add('border-rose-500', 'bg-rose-50');
+                    badge.classList.remove('bg-slate-100', 'text-slate-700');
+                    badge.classList.add('bg-rose-600', 'text-white', 'border-rose-600');
+                } else {
+                    btn.classList.add('opacity-50');
+                }
+            });
+
+
+            // 解説ボックスの表示
+            const expBox = document.getElementById('explanation-box');
+            const resTitle = document.getElementById('result-title');
+            const resIcon = document.getElementById('result-icon');
+            const expText = document.getElementById('explanation-text');
+            const nextBtnText = document.getElementById('next-btn-text');
+
+
+            expBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'bg-rose-50', 'border-rose-200');
+
+
+            if (isCorrect) {
+                expBox.classList.add('bg-emerald-50', 'border-emerald-200');
+                resTitle.textContent = '正解です！素晴らしい！';
+                resTitle.className = 'text-lg font-bold mb-1 text-emerald-800';
+                resIcon.innerHTML = `<svg class="w-7 h-7 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`;
+            } else {
+                expBox.classList.add('bg-rose-50', 'border-rose-200');
+                resTitle.textContent = '不正解… 解説を確認しましょう';
+                resTitle.className = 'text-lg font-bold mb-1 text-rose-800';
+                resIcon.innerHTML = `<svg class="w-7 h-7 text-rose-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`;
+            }
+
+
+            expText.innerHTML = q.explanation;
+            nextBtnText.textContent = (currentIndex === quizData.length - 1) ? '結果を見る' : '次の問題へ';
+
+
+            // スムーズに解説へスクロール
+            expBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+
+        // ==========================================
+        // 次の問題または結果画面へ遷移
+        // ==========================================
+        function nextQuestion() {
+            if (currentIndex < quizData.length - 1) {
+                currentIndex++;
+                renderQuestion();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+                showResults();
+            }
+        }
+
+
+        // ==========================================
+        // 最終結果画面の表示
+        // ==========================================
+        function showResults() {
+            quizScreen.classList.add('hidden');
+            headerStats.classList.add('hidden');
+            resultScreen.classList.remove('hidden');
+
+
+            document.getElementById('final-score-big').textContent = score;
+
+
+            const rankTitle = document.getElementById('final-rank-title');
+            const finalMsg = document.getElementById('final-message');
+
+
+            if (score === 10) {
+                rankTitle.textContent = '全問正解！論理回路マスター認定！';
+                finalMsg.textContent = '完璧です！MIL記号の読み取りも真理値表の理解もバッチリですね。';
+            } else if (score >= 8) {
+                rankTitle.textContent = '優秀！あと少しで満点です！';
+                finalMsg.textContent = '基本から応用までしっかり理解できています。間違えた問題だけ復習しておきましょう。';
+            } else if (score >= 5) {
+                rankTitle.textContent = '合格ライン！基礎は身についています';
+                finalMsg.textContent = '基本ゲートや真理値表の見方は掴めています。組み合わせ回路や加算器を重点的に復習しましょう。';
+            } else {
+                rankTitle.textContent = 'まずは基本ゲートから復習しよう！';
+                finalMsg.textContent = 'AND・OR・NOTの真理値表を1つずつ確認しながら、もう一度挑戦してみましょう。';
+            }
+
+
+            // 振り返りリスト描画
+            const reviewList = document.getElementById('review-list');
+            reviewList.innerHTML = '';
+
+
+            userHistory.forEach((item) => {
+                const div = document.createElement('div');
+                div.className = `p-3.5 rounded-xl border flex flex-col sm:flex-row sm:items-center justify-between gap-2 ${
+                    item.isCorrect ? 'bg-emerald-50/50 border-emerald-200' : 'bg-rose-50/50 border-rose-200'
+                }`;
+
+
+                div.innerHTML = `
+                    <div class="flex items-center space-x-3">
+                        <span class="px-2.5 py-1 rounded-md text-xs font-bold ${
+                            item.isCorrect ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white'
+                        }">
+                            ${item.isCorrect ? '正解' : '不正解'}
+                        </span>
+                        <div>
+                            <span class="font-bold text-slate-800 text-sm">第${item.questionNum}問</span>
+                            <span class="text-xs text-slate-500 ml-1.5">(${item.category})</span>
+                        </div>
+                    </div>
+                    <div class="text-xs sm:text-sm text-slate-700">
+                        正解: <span class="font-bold">${item.correctChoice}</span>
+                    </div>
+                `;
+                reviewList.appendChild(div);
+            });
+
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
+

@@ -225,7 +225,7 @@ function startExercises() {
     showScore();
   });
   window.addEventListener('hashchange', () => {
-    if (location.hash !== '#question') showQuestion(true);
+    if (location.hash !== '#question' && location.hash !== '#greedy-guide') showQuestion(true);
   });
   showQuestion(false);
   showScore();

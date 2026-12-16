@@ -25,7 +25,7 @@
   --detective-soft: #154350;
   --firewall: #e8c78b;
   --firewall-soft: #423723;
-}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Yu Gothic UI","Meiryo",sans-serif;line-height:1.65}button,input,textarea,select{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}button:disabled{cursor:default;opacity:.53}.shell{max-width:1080px;margin:auto}.headtitle{font-size:clamp(22px,4vw,32px);margin:3px 0;line-height:1.35}.sub{font-size:14px;color:var(--muted);margin:0}main{padding:22px 16px 36px}h2{font-size:clamp(22px,3vw,28px);margin:0 0 8px;line-height:1.35}h3{font-size:19px;margin:0 0 10px}h4{margin:0 0 5px}p{margin:6px 0 12px}.muted{color:var(--muted)}.small{font-size:13px}.eyebrow{color:var(--accent);font-size:13px;font-weight:800;letter-spacing:.09em}.panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(14px,3vw,23px);margin-bottom:15px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:15px}.home-card{display:flex;flex-direction:column;align-items:flex-start;min-height:240px}.home-card p{flex:1}.tag{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:750;background:var(--soft);color:var(--accent);margin-bottom:10px}.btn{border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);padding:10px 17px;border-radius:10px;font-weight:750;min-height:44px}.btn.secondary{background:var(--surface);color:var(--accent)}.btn.neutral{background:var(--surface);color:var(--ink);border-color:var(--line)}.btn.danger{background:var(--redbg);border-color:#b57e85;color:var(--red)}.btn.success{background:var(--greenbg);border-color:#72ae95;color:var(--green)}.actions{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:12px 0}.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px}.steps{display:flex;gap:7px;flex-wrap:wrap}.step{background:var(--surface);border:1px solid var(--line);color:var(--ink);border-radius:9px;padding:8px 12px;min-height:44px;font-weight:650}.step.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}.step.done:not(.active){background:var(--greenbg);color:var(--green);border-color:#608e7b}.note{background:var(--soft);border-left:4px solid var(--accent);padding:12px 14px;border-radius:8px;margin:10px 0}.notice{background:var(--amberbg);color:var(--amber);border-left:4px solid #bd9658;padding:12px 14px;border-radius:8px;margin:10px 0}.feedback{border-radius:10px;padding:12px 14px;margin:12px 0;background:var(--soft)}.feedback.good{background:var(--greenbg);border:1px solid #608e7b;color:var(--green)}.feedback.bad{background:var(--redbg);border:1px solid #9f6c73;color:var(--red)}.feedback:empty{display:none}.scene{background:var(--surface);border:1px solid var(--line);padding:14px;border-radius:12px}.scene strong{font-size:17px}.network-scroll{overflow-x:auto;padding:4px 0 7px}.network{position:relative;display:grid;grid-template-columns:repeat(5,minmax(100px,1fr));grid-template-rows:76px 76px;gap:16px 20px;min-width:580px;align-items:center;padding:8px 10px}.network svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.node{z-index:1;position:relative;background:var(--surface);color:var(--ink);border:2px solid var(--line);border-radius:12px;min-height:65px;padding:6px 4px;line-height:1.3;font-weight:750;font-size:14px;text-align:center}.node small{display:block;font-weight:550;font-size:11px;margin-top:4px;color:var(--muted)}.node.checked{border-color:var(--accent);background:var(--soft)}.node.fixed{border-color:var(--green);background:var(--greenbg)}.node.sel{outline:3px solid var(--accent);outline-offset:2px}.n-pc{grid-area:1/1}.n-phone{grid-area:2/1}.n-hub{grid-area:1/2}.n-ap{grid-area:2/2}.n-router{grid-area:1/3/3/4;align-self:center}.n-isp{grid-area:1/4/3/5;align-self:center}.n-web{grid-area:1/5/3/6;align-self:center}.legend{font-size:12px;color:var(--muted);margin:5px 0}.labelline{font-weight:750;display:block;margin:10px 0 5px}textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;resize:vertical;min-height:75px;color:var(--ink);background:var(--surface)}.choices{display:flex;flex-wrap:wrap;gap:8px}.choice{background:var(--surface);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:9px 12px;min-height:44px}.choice[aria-pressed=true]{background:var(--soft);border:2px solid var(--accent);padding:8px 11px;font-weight:750}.log{padding:0;margin:8px 0;list-style:none}.log li{border-bottom:1px solid var(--line);padding:8px 0;font-size:14px}.log li:last-child{border:0}.route{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:8px 0}.route span{padding:4px 8px;border:1px solid var(--line);border-radius:7px;background:var(--surface);font-size:13px}.route .pass{color:var(--green);border-color:#608e7b;background:var(--greenbg)}.route .stop{color:var(--red);border-color:#9f6c73;background:var(--redbg)}.route .pending{color:var(--muted);background:var(--surface)}.route i{font-style:normal;color:var(--muted)}.route .pass{animation:light .45s both}@keyframes light{from{opacity:.3;transform:translateY(3px)}to{opacity:1;transform:none}}.statusline{font-weight:700}.rules{margin:8px 0;padding-left:1.5em}.rules li{margin:4px 0}.fw-flow{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:15px 8px;margin:12px 0}.fw-node{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 10px;font-weight:800;min-width:94px;text-align:center}.fw-wall{background:var(--amberbg);border:2px solid #bd9658;color:var(--amber)}.fw-arrow{font-size:23px;color:var(--accent);font-weight:900}.fw-flow.allowed .fw-wall{background:var(--greenbg);color:var(--green);border-color:var(--green)}.fw-flow.blocked .fw-wall{background:var(--redbg);color:var(--red);border-color:var(--red)}.packet{display:grid;grid-template-columns:100px 1fr;gap:5px 10px;margin:10px 0;font-size:15px}.packet dt{color:var(--muted);font-weight:650}.packet dd{margin:0;font-weight:750}.rule-toggle{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}.rule-toggle input{width:22px;height:22px;accent-color:var(--accent);flex:none}.rule-toggle span{flex:1}.rule-toggle b{display:block}.rule-toggle small{color:var(--muted)}.result-table{border-collapse:collapse;width:100%;font-size:14px}.result-table th,.result-table td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}.result-table th{background:var(--surface)}.ok{color:var(--green);font-weight:750}.ng{color:var(--red);font-weight:750}.badge{background:var(--soft);border-radius:8px;padding:5px 10px;color:var(--accent);font-size:13px;font-weight:750}.scorebox{background:var(--soft);border-radius:10px;padding:10px 12px;display:flex;gap:15px;flex-wrap:wrap;font-weight:700}.screen[hidden], [hidden]{display:none!important}details{margin:9px 0}summary{cursor:pointer;color:var(--accent);font-weight:700}footer{font-size:12px;color:var(--muted);text-align:center;margin:20px auto;max-width:950px;padding:0 18px}ol,ul{padding-left:1.5em}.no-margin{margin:0}@media(max-width:700px){.grid2{grid-template-columns:1fr}.home-card{min-height:0}.packet{grid-template-columns:80px 1fr}.result-table{font-size:12px}.network-scroll{border:1px solid var(--line);border-radius:8px}.fw-node{min-width:75px;padding:9px 6px;font-size:13px}.fw-arrow{font-size:18px}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Yu Gothic UI","Meiryo",sans-serif;line-height:1.65}button,input,textarea,select{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}button:disabled{cursor:default;opacity:.53}.shell{max-width:1080px;margin:auto}.headtitle{font-size:clamp(22px,4vw,32px);margin:3px 0;line-height:1.35}.sub{font-size:14px;color:var(--muted);margin:0}main{padding:22px 16px 36px}h2{font-size:clamp(22px,3vw,28px);margin:0 0 8px;line-height:1.35}h3{font-size:19px;margin:0 0 10px}h4{margin:0 0 5px}p{margin:6px 0 12px}.muted{color:var(--muted)}.small{font-size:13px}.eyebrow{color:var(--accent);font-size:13px;font-weight:800;letter-spacing:.09em}.panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(14px,3vw,23px);margin-bottom:15px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:15px}.home-card{display:flex;flex-direction:column;align-items:flex-start;min-height:240px}.home-card p{flex:1}.tag{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:750;background:var(--soft);color:var(--accent);margin-bottom:10px}.btn{border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);padding:10px 17px;border-radius:10px;font-weight:750;min-height:44px}.btn.secondary{background:var(--surface);color:var(--accent)}.btn.neutral{background:var(--surface);color:var(--ink);border-color:var(--line)}.btn.danger{background:var(--redbg);border-color:#b57e85;color:var(--red)}.btn.success{background:var(--greenbg);border-color:#72ae95;color:var(--green)}.actions{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:12px 0}.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px}.steps{display:flex;gap:7px;flex-wrap:wrap}.step{background:var(--surface);border:1px solid var(--line);color:var(--ink);border-radius:9px;padding:8px 12px;min-height:44px;font-weight:650}.step.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}.step.done:not(.active){background:var(--greenbg);color:var(--green);border-color:#608e7b}.note{background:var(--soft);border-left:4px solid var(--accent);padding:12px 14px;border-radius:8px;margin:10px 0}.notice{background:var(--amberbg);color:var(--amber);border-left:4px solid #bd9658;padding:12px 14px;border-radius:8px;margin:10px 0}.feedback{border-radius:10px;padding:12px 14px;margin:12px 0;background:var(--soft)}.feedback.good{background:var(--greenbg);border:1px solid #608e7b;color:var(--green)}.feedback.bad{background:var(--redbg);border:1px solid #9f6c73;color:var(--red)}.feedback:empty{display:none}.scene{background:var(--surface);border:1px solid var(--line);padding:14px;border-radius:12px}.scene strong{font-size:17px}.network-scroll{overflow-x:auto;padding:4px 0 7px}.network{position:relative;display:grid;grid-template-columns:repeat(5,minmax(100px,1fr));grid-template-rows:76px 76px;gap:16px 20px;min-width:580px;align-items:center;padding:8px 10px}.network svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.node{z-index:1;position:relative;background:var(--surface);color:var(--ink);border:2px solid var(--line);border-radius:12px;min-height:65px;padding:6px 4px;line-height:1.3;font-weight:750;font-size:14px;text-align:center}.node small{display:block;font-weight:550;font-size:11px;margin-top:4px;color:var(--muted)}.node.checked{border-color:var(--accent);background:var(--soft)}.node.fixed{border-color:var(--green);background:var(--greenbg)}.node.sel{outline:3px solid var(--accent);outline-offset:2px}.n-pc{grid-area:1/1}.n-phone{grid-area:2/1}.n-hub{grid-area:1/2}.n-ap{grid-area:2/2}.n-router{grid-area:1/3/3/4;align-self:center}.n-isp{grid-area:1/4/3/5;align-self:center}.n-web{grid-area:1/5/3/6;align-self:center}.legend{font-size:12px;color:var(--muted);margin:5px 0}.labelline{font-weight:750;display:block;margin:10px 0 5px}textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;resize:vertical;min-height:75px;color:var(--ink);background:var(--surface)}.choices{display:flex;flex-wrap:wrap;gap:8px}.choice{background:var(--surface);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:9px 12px;min-height:44px}.choice[aria-pressed=true]{background:var(--soft);border:2px solid var(--accent);padding:8px 11px;font-weight:750}.log{padding:0;margin:8px 0;list-style:none}.log li{border-bottom:1px solid var(--line);padding:8px 0;font-size:14px}.log li:last-child{border:0}.route{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:8px 0}.route span{padding:4px 8px;border:1px solid var(--line);border-radius:7px;background:var(--surface);font-size:13px}.route .pass{color:var(--green);border-color:#608e7b;background:var(--greenbg)}.route .stop{color:var(--red);border-color:#9f6c73;background:var(--redbg)}.route .pending{color:var(--muted);background:var(--surface)}.route i{font-style:normal;color:var(--muted)}.route .pass{animation:light .45s both}@keyframes light{from{opacity:.3;transform:translateY(3px)}to{opacity:1;transform:none}}.statusline{font-weight:700}.rules{margin:8px 0;padding-left:1.5em}.rules li{margin:4px 0}.fw-flow{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:15px 8px;margin:12px 0}.fw-node{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 10px;font-weight:800;min-width:94px;text-align:center}.fw-wall{background:var(--amberbg);border:2px solid #bd9658;color:var(--amber)}.fw-arrow{font-size:23px;color:var(--accent);font-weight:900}.fw-flow.allowed .fw-wall{background:var(--greenbg);color:var(--green);border-color:var(--green)}.fw-flow.blocked .fw-wall{background:var(--redbg);color:var(--red);border-color:var(--red)}.packet{display:grid;grid-template-columns:100px 1fr;gap:5px 10px;margin:10px 0;font-size:15px}.packet dt{color:var(--muted);font-weight:650}.packet dd{margin:0;font-weight:750}.rule-toggle{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}.rule-toggle input{width:22px;height:22px;accent-color:var(--accent);flex:none}.rule-toggle span{flex:1}.rule-toggle b{display:block}.rule-toggle small{color:var(--muted)}.result-table{border-collapse:collapse;width:100%;font-size:14px}.result-table th,.result-table td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}.result-table th{background:var(--surface)}.ok{color:var(--green);font-weight:750}.ng{color:var(--red);font-weight:750}.badge{background:var(--soft);border-radius:8px;padding:5px 10px;color:var(--accent);font-size:13px;font-weight:750}.scorebox{background:var(--soft);border-radius:10px;padding:10px 12px;display:flex;gap:15px;flex-wrap:wrap;font-weight:700}.screen[hidden], [hidden]{display:none!important}details{margin:9px 0}summary{cursor:pointer;color:var(--accent);font-weight:700}ol,ul{padding-left:1.5em}.no-margin{margin:0}@media(max-width:700px){.grid2{grid-template-columns:1fr}.home-card{min-height:0}.packet{grid-template-columns:80px 1fr}.result-table{font-size:12px}.network-scroll{border:1px solid var(--line);border-radius:8px}.fw-node{min-width:75px;padding:9px 6px;font-size:13px}.fw-arrow{font-size:18px}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
 
 .lab-header {
   padding: 0 16px 8px;
@@ -55,9 +55,9 @@
   border-radius: 22px;
   overflow: hidden;
 }
-.lab-intro-copy { padding: clamp(18px, 4vw, 36px); }
+.lab-intro-copy { padding: clamp(12px, 2vw, 24px); }
 .lab-intro h2 {
-  font-size: clamp(25px, 3.4vw, 37px);
+  font-size: clamp(22px, 2.8vw, 31px);
   line-height: 1.32;
   margin-bottom: 12px;
   text-wrap: balance;
@@ -66,25 +66,12 @@
 .lab-illustration {
   display: block;
   width: 100%;
-  height: 100%;
-  min-height: 220px;
-  object-fit: cover;
+  height: clamp(148px, 16vw, 182px);
+  object-fit: contain;
   object-position: center;
 }
 
-.lesson-path {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 18px;
-  margin: 16px 0;
-  padding: 12px 16px;
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-}
-.lesson-path h3 { margin: 0; font-size: 15px; }
-.lesson-path ol, .mini-flow {
+.mini-flow {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -93,20 +80,19 @@
   margin: 0;
   list-style: none;
 }
-.lesson-path li, .mini-flow li { display: flex; align-items: center; gap: 7px; }
-.lesson-path li + li::before, .mini-flow li + li::before {
+.mini-flow li { display: flex; align-items: center; gap: 7px; }
+.mini-flow li + li::before {
   content: "→" / "";
   font-weight: 800;
 }
-.lesson-path ol { color: var(--accent); font-size: 14px; font-weight: 700; }
 
-.lab-cards { gap: 16px; }
+.lab-cards { gap: 12px; margin-top: 12px; }
 .lab-cards .home-card {
   --lab-color: var(--detective);
   --lab-tint: var(--detective-soft);
   min-height: 0;
   margin-bottom: 0;
-  padding: clamp(16px, 3vw, 24px);
+  padding: clamp(12px, 2vw, 16px);
   border-top: 5px solid var(--lab-color);
 }
 .lab-cards .home-firewall {
@@ -114,17 +100,16 @@
   --lab-tint: var(--firewall-soft);
 }
 .lab-cards h2 { font-size: clamp(20px, 2.55vw, 26px); }
-.lab-cards p { color: var(--muted); margin: 0 0 12px; }
+.lab-cards p { color: var(--muted); margin: 0 0 8px; }
 .lab-cards .tag, .mini-flow { background: var(--lab-tint); color: var(--lab-color); }
 .mini-flow {
   align-self: stretch;
   border-radius: 10px;
-  padding: 9px 12px;
-  margin-bottom: 14px;
+  padding: 5px 9px;
+  margin-bottom: 9px;
   font-size: 13px;
   font-weight: 750;
 }
-.lab-note { margin: 13px 0 0; }
 
 #detective { --lesson-color: var(--detective); --soft: var(--detective-soft); }
 #firewall { --lesson-color: var(--firewall); --soft: var(--firewall-soft); }
@@ -148,13 +133,12 @@
 @media (max-width: 740px) {
   .lab-intro, .lab-cards { grid-template-columns: 1fr; }
   .lab-intro h2 br { display: none; }
-  .lab-illustration { height: auto; min-height: 0; max-height: 230px; }
+  .lab-illustration { height: 112px; }
 }
 @media (max-width: 430px) {
   .lab-header { padding-inline: 12px; }
   main { padding: 12px 12px 24px; }
   .lab-navigation { gap: 5px; }
-  .lesson-path { padding: 10px 12px; }
 }
 </style>
 <link rel="stylesheet" href="../assets/catalog-navigation.css">
@@ -180,12 +164,6 @@
     </div>
     <img class="lab-illustration" src="lab-illustration.jpg" width="1200" height="614" alt="">
   </div>
-  <div class="lesson-path">
-    <h3>授業の進め方</h3>
-    <ol>
-      <li>自分で予想</li><li>近くの人と相談</li><li>実験・確認</li><li>根拠を説明</li>
-    </ol>
-  </div>
   <div class="grid2 lab-cards">
     <article class="panel home-card home-detective">
       <span class="tag">LAB 01 · 10～15分</span>
@@ -206,11 +184,10 @@
       <button class="btn" data-nav="firewall">門番に挑戦する <span aria-hidden="true">→</span></button>
     </article>
   </div>
-  <p class="muted small lab-note">ログインや個人情報の入力は不要です。仮想ネットワークで体験できます。再読み込みすると進捗がリセットされます。</p>
 </section>
 <section id="detective" class="screen" hidden><div class="panel"><div class="bar"><div><div class="eyebrow">LAB 01 / NETWORK DETECTIVE</div><h2>ネットワーク探偵</h2></div><span id="d-progress" class="badge"></span></div><p>機器をクリックして情報を集め、原因を特定しよう。基本は事件1～3、追加の事件4～6はチャレンジ。</p><div id="d-cases" class="steps" aria-label="事件を選ぶ"></div></div><div class="panel"><div id="d-title" class="eyebrow"></div><h3 id="d-name"></h3><div class="scene"><strong>利用者からの相談</strong><p id="d-symptom" class="no-margin"></p></div><div class="actions"><button id="d-pctest" class="btn secondary">PC → Web 通信テスト</button><button id="d-phonetest" class="btn secondary">スマホ → Web 通信テスト</button></div><div id="d-test" aria-live="polite"></div><h3>ネットワーク構成図・機器の調査</h3><p class="muted small">機器をクリックすると調査できます。図は機器を別々に描いた簡略モデルです。</p><div class="network-scroll" tabindex="0" aria-label="ネットワーク構成図、狭い画面では横にスクロールできます"><div class="network"><svg viewBox="0 0 1000 184" preserveAspectRatio="none" aria-hidden="true"><g stroke="#6f96b7" stroke-width="3" fill="none" vector-effect="non-scaling-stroke"><path d="M100 46H300L500 92H900"/><path d="M300 138L500 92"/><path d="M100 138H300" stroke-dasharray="8 7"/></g></svg><button class="node n-pc" data-device="pc">PC<small>有線端末</small></button><button class="node n-hub" data-device="hub">ハブ<small>LAN内の有線接続</small></button><button class="node n-phone" data-device="phone">スマホ<small>無線端末</small></button><button class="node n-ap" data-device="ap">無線AP<small>無線とLANを接続</small></button><button class="node n-router" data-device="router">ルータ<small>ネットワーク間を中継</small></button><button class="node n-isp" data-device="isp">ISP<small>接続サービス</small></button><button class="node n-web" data-device="web">Webサーバ<small>インターネット側</small></button></div></div><p class="legend">実線：有線等の接続　破線：無線接続　｜　家庭内LAN：端末・ハブ・無線AP・ルータのLAN側</p><div id="d-extra" class="actions" hidden><button class="btn neutral" data-device="vpn">VPN接続設定を調査</button></div><div id="d-current" class="note" aria-live="polite">まだ機器を調べていません。気になる機器を選んでください。</div><details id="d-logbox"><summary>調査記録を見る（<span id="d-logcount">0</span>件）</summary><ul class="log" id="d-log"></ul></details></div><div class="panel"><h3>推理結果</h3><label class="labelline">原因だと考える機器・設定を1つ選ぼう。</label><div id="d-choices" class="choices"></div><label for="d-reason" class="labelline">なぜそう考えたのか（調べた事実を使って説明）</label><textarea id="d-reason" placeholder="例：PCは通信できるが、スマホは…" maxlength="500"></textarea><p class="muted small">理由は自動採点しません。グループ内で説明し、解説と比較してください。</p><div class="actions"><button id="d-submit" class="btn">推理を判定する</button><button id="d-hint" class="btn neutral">ヒントを見る</button><button id="d-reset" class="btn neutral">この事件をやり直す</button></div><div id="d-hinttext" class="notice" aria-live="polite" hidden></div><div id="d-feedback" class="feedback" aria-live="polite"></div><div id="d-repairarea" hidden><div class="actions"><button id="d-repair" class="btn success">原因を修復して通信を確認</button><button id="d-next" class="btn secondary" disabled>次の事件へ →</button></div><div id="d-restored" class="feedback good" aria-live="polite" hidden></div></div></div><div class="panel"><h3>話し合おう</h3><p class="no-margin">故障した機器は、そもそも何のために必要だったのだろう？ 同じ症状でも別の原因が考えられるだろうか？</p></div></section>
 <section id="firewall" class="screen" hidden><div class="panel"><div class="eyebrow">LAB 02 / FIREWALL GUARDIAN</div><h2>ファイアウォールの門番ゲーム</h2><p>通信の内容や方向を確認し、設定されたルールに従って許可・遮断を判断しよう。</p><div class="steps"><button id="f-tab1" class="step active" aria-pressed="true">STEP 1　門番になる</button><button id="f-tab2" class="step" aria-pressed="false">STEP 2　ルールを作る</button></div></div><div id="f-level1"><div class="panel"><h3>学校の通信ルール（教材用）</h3><ol class="rules"><li>校内から開始したWeb通信を許可する。</li><li>許可したWeb通信に対応する応答を許可する。</li><li>外部からの指定された管理用通信のみ例外として許可する。</li><li>上記に当てはまらない通信は遮断する。</li></ol><p class="muted small">実際のファイアウォールは通信元・宛先・ポート・接続状態などを使って判断します。この教材では条件を分かりやすい日本語に置き換えています。</p></div><div class="panel"><div class="bar"><h3 class="no-margin" id="f-count"></h3><span id="f-score" class="badge"></span></div><div id="f-flow" class="fw-flow" aria-label="通信方向"></div><dl id="f-packet" class="packet"></dl><p id="f-question" class="statusline"></p><div class="actions"><button id="f-allow" class="btn success">許可する</button><button id="f-block" class="btn danger">遮断する</button></div><div id="f-feedback" class="feedback" aria-live="polite"></div><div class="actions"><button id="f-next" class="btn" hidden>次の通信へ →</button><button id="f-restart" class="btn neutral">最初からやり直す</button></div></div></div><div id="f-level2" hidden><div class="panel"><h3>ミッション：安全で使いやすいネットワークを作ろう</h3><div class="scene"><strong>学校からの要望</strong><p>授業でWebサイトを使いたい。指定された管理用通信も必要だが、外部からの無許可接続や、許可していない外向き通信は防ぎたい。</p></div><p>許可する通信の条件にチェックを入れよう。チェックしていない通信はすべて遮断されます。</p><div id="f-rules"></div><div class="actions"><button id="f-all" class="btn neutral">すべて許可</button><button id="f-none" class="btn neutral">すべて遮断</button><button id="f-run" class="btn">通信テストを実行</button></div><div class="notice">まず「すべて許可」「すべて遮断」の結果を比べ、そのあと必要な通信だけを許可する設定を考えよう。</div></div><div id="f-results" class="panel" hidden><h3>通信テスト結果</h3><div id="f-summary" class="scorebox" aria-live="polite"></div><table class="result-table"><thead><tr><th>テスト通信</th><th>期待する動作</th><th>設定の動作</th><th>判定</th></tr></thead><tbody id="f-resultrows"></tbody></table><div id="f-resultnote" class="feedback" aria-live="polite"></div></div><div class="panel"><h3>振り返り・グループで説明</h3><label for="f-reflect" class="labelline">すべて許可・すべて遮断では、なぜいけないのか？</label><textarea id="f-reflect" placeholder="安全性と利便性の両方について説明しよう。" maxlength="500"></textarea><p class="muted small">記入内容は送信されません。先生の指示に従い、ノートや指定フォームに転記してください。</p></div></div></section>
-</main><footer>NETWORK LAB　情報Ⅰ / コンピュータネットワーク　｜　教材用シミュレーション v1.0</footer>
+</main>
 <script>
 'use strict';
 const $=id=>document.getElementById(id); const all=(s,r=document)=>Array.from(r.querySelectorAll(s));

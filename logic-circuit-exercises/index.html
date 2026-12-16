@@ -44,8 +44,48 @@
 <link rel="stylesheet" href="../assets/catalog-navigation.css">
 <link rel="stylesheet" href="../assets/ui-common.css?v=20261022">
 <script src="../assets/ui-common.js?v=20261022"></script>
+<style>
+  .logic-master {
+    --exercise-surface: #0c2936;
+    --exercise-teal: #194454;
+    --correct-bg: #173e35;
+    --correct-text: #a6edbd;
+    --incorrect-bg: #50303a;
+    --incorrect-text: #ffb7ad;
+    color-scheme: dark;
+  }
+
+  .logic-master :is(.text-white, .text-slate-900, .text-slate-800) { color: var(--innovia-text); }
+  .logic-master :is(.text-slate-700, .text-slate-600, .text-slate-500, .text-slate-400) { color: var(--innovia-muted); }
+  .logic-master .bg-white { background-color: var(--innovia-panel); }
+  .logic-master :is(.bg-slate-50, .bg-slate-100, .bg-slate-800) { background-color: var(--exercise-surface); }
+  .logic-master .bg-slate-200 { background-color: var(--exercise-teal); }
+  .logic-master :is(header, .bg-blue-900) { background-color: var(--innovia-bg); }
+  .logic-master :is(.border-slate-100, .border-slate-200, .border-slate-300, .border-slate-600, .border-slate-700) { border-color: var(--innovia-line); }
+
+  .logic-master :is(.bg-blue-50, .bg-blue-100, [class~="bg-blue-50/40"]) { background-color: var(--exercise-teal); }
+  .logic-master :is(.text-blue-400, .text-blue-600, .text-blue-800) { color: var(--innovia-accent); }
+  .logic-master .bg-blue-600, .logic-master #next-btn { background-color: var(--innovia-accent); color: var(--innovia-ink); }
+  .logic-master header .bg-blue-600 svg { color: var(--innovia-ink); }
+  .logic-master :is(button.bg-blue-600, #next-btn):hover { background-color: #dbf697; }
+  .logic-master .choice-btn:not(:disabled):hover { background-color: var(--exercise-teal); border-color: var(--innovia-accent); }
+  .logic-master .choice-btn { color: var(--innovia-text); }
+
+  .logic-master :is(.bg-emerald-50, [class~="bg-emerald-50/50"]) { background-color: var(--correct-bg); }
+  .logic-master :is(.bg-rose-50, [class~="bg-rose-50/50"]) { background-color: var(--incorrect-bg); }
+  .logic-master :is(.text-emerald-400, .text-emerald-600, .text-emerald-800) { color: var(--correct-text); }
+  .logic-master :is(.text-rose-600, .text-rose-800) { color: var(--incorrect-text); }
+  .logic-master :is(.border-emerald-200, .border-emerald-500, .border-emerald-600) { border-color: #74b499; }
+  .logic-master :is(.border-rose-200, .border-rose-500, .border-rose-600) { border-color: #c0818b; }
+
+  /* Keep dark circuit wires and MIL labels readable on the diagram surface. */
+  .logic-master #circuit-container, .logic-master #start-screen .bg-slate-50 svg {
+    background-color: #edf6f4;
+    border-radius: 10px;
+  }
+</style>
 </head>
-<body class="text-slate-800 min-h-screen flex flex-col">
+<body class="innovia-ui logic-master text-slate-800 min-h-screen flex flex-col">
 <nav class="catalog-navigation innovia-header" aria-label="教材一覧"><a class="catalog-brand" target="_top" href="https://script.google.com/macros/s/AKfycbwVUIFEbfhPXOxzRA3UTZg8nkzOflQUhPFOrAqiy8wsqe4lyb8TEVw429HgGmJxQm0Oqw/exec?page=catalog">INNOVIA Base <span>✳</span></a><a class="catalog-return innovia-button innovia-return" target="_top" href="https://script.google.com/macros/s/AKfycbwVUIFEbfhPXOxzRA3UTZg8nkzOflQUhPFOrAqiy8wsqe4lyb8TEVw429HgGmJxQm0Oqw/exec?page=catalog">教材一覧へ戻る</a></nav>
 
 

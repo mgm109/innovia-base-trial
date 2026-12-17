@@ -160,8 +160,8 @@
     <h1 class="headtitle">NETWORK LAB</h1>
     <p class="sub">ネットワーク体験学習室</p>
   </div>
-  <nav class="lab-navigation" aria-label="教材メニュー">
-    <button class="innovia-button" data-nav="home" aria-current="page">ホーム</button>
+  <nav class="lab-navigation" aria-label="教材メニュー" hidden>
+    <button class="innovia-button" data-nav="home">ホーム</button>
   </nav>
 </header>
 <main class="shell">
@@ -229,7 +229,11 @@ const cases=[
 {title:'自宅から社内に入れない',symptom:'PCもスマホもWebサイトは見られます。PCからVPNで会社の内部システムに接続しようとすると、認証に失敗します。',answer:'vpn',facts:{vpn:'VPNの認証設定に誤りがあり、接続が確立しません。',pc:'Web通信は正常ですが、VPNの認証に失敗しています。'},hint:['インターネットへの接続自体は正常だね。','社内ネットワークに接続するための専用の設定を調べよう。'],why:'VPNは共有ネットワーク上で仮想的なプライベートネットワークを構成する技術です。通常のWeb通信ができても、VPNの認証に失敗すれば社内システムには接続できません。',fix:'VPNの認証設定を正しく修正した。'}
 ];
 let dIndex=0;const dStates=cases.map(()=>({investigated:[],selected:null,reason:'',hints:0,solved:false,repaired:false,feedback:'',good:false,last:null,test:null}));
-function nav(page){all('.screen').forEach(el=>el.hidden=el.id!==page);all('nav button').forEach(b=>b.dataset.nav===page?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));window.scrollTo(0,0);}
+function nav(page) {
+  all('.screen').forEach(screen => { screen.hidden = screen.id !== page; });
+  document.querySelector('.lab-navigation').hidden = page === 'home';
+  window.scrollTo(0, 0);
+}
 all('[data-nav]').forEach(b=>b.addEventListener('click',()=>nav(b.dataset.nav)));
 function dState(){return dStates[dIndex]};function dCase(){return cases[dIndex]};
 function fact(key){return dState().repaired?(key===dCase().answer?'修復済みです。'+normal[key]:normal[key]):(dCase().facts[key]||normal[key]);}

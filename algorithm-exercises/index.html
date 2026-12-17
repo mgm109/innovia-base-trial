@@ -13,7 +13,7 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div><h1>情報Ⅰ アルゴリズム演習</h1><p>疑似言語とフローチャートのトレース</p></div>
-      <div class="topbar-actions"><a href="../">INNOVIA BASE 教材一覧</a><output id="score" aria-live="polite">正解 0 / 10</output></div>
+      <div class="topbar-actions"><a href="#greedy-guide">貪欲法とは？</a><a href="../">INNOVIA BASE 教材一覧</a><output id="score" aria-live="polite">正解 0 / 10</output></div>
     </div>
   </header>
   <main class="workspace">
@@ -55,6 +55,19 @@
           <div class="actions"><button type="submit" class="primary" id="grade">答えを確かめる</button><a class="button" id="next-question">次の問題</a></div>
           <p id="feedback" aria-live="polite"></p>
         </form>
+      </section>
+      <section class="panel" id="greedy-guide" tabindex="-1" aria-labelledby="greedy-guide-title">
+        <h2 id="greedy-guide-title">貪欲法とは？</h2>
+        <p>貪欲法（どんよくほう）は、その時点で選べる中から一番よいものを選び、選び直さずに進む方法です。</p>
+        <h3>280円を硬貨で支払う例</h3>
+        <p>100円・50円・10円の硬貨から、残りの金額を超えない一番大きな硬貨を毎回1枚選びます。</p>
+        <ol>
+          <li>100円玉を2枚使うと、残りは80円。</li>
+          <li>50円玉を1枚使うと、残りは30円。</li>
+          <li>10円玉を3枚使うと、残りは0円。合計6枚です。</li>
+        </ol>
+        <p>硬貨の種類が変わると、この方法で硬貨の枚数が最少になるとは限りません。</p>
+        <p><a href="#question">問題文へ戻る</a></p>
       </section>
       <noscript>この教材を使うには、ブラウザーでJavaScriptを有効にしてください。</noscript>
     </div>
